@@ -1,0 +1,518 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Journey theme variables (dynamically updated) */
+    --journey-bg: #FBFAF8;
+    --journey-text: #1A1A1A;
+    --journey-accent: #EBE9E4;
+
+    /* Clay/Stone 톤 베이스 색상 (designref.md 기반) */
+    --clay-bg: #FBFAF8;
+    --clay-accent: #EBE9E4;
+    --clay-dark: #1A1A1A;
+
+    /* Stone 색상 팔레트 */
+    --stone-50: #fafaf9;
+    --stone-100: #f5f5f4;
+    --stone-200: #e7e5e4;
+    --stone-300: #d6d3d1;
+    --stone-400: #a8a29e;
+    --stone-500: #78716c;
+    --stone-600: #57534e;
+    --stone-700: #44403c;
+    --stone-800: #292524;
+    --stone-900: #1c1917;
+
+    /* 배경 색상 */
+    --color-bg-primary: var(--clay-bg);
+    --color-bg-secondary: var(--clay-accent);
+    --color-bg-tertiary: var(--stone-100);
+    --color-bg-overlay: rgba(0, 0, 0, 0.5);
+
+    /* 텍스트 색상 */
+    --color-text-primary: var(--clay-dark);
+    --color-text-secondary: var(--stone-600);
+    --color-text-muted: var(--stone-400);
+
+    /* 보조 색상 (Purple accent - 보조로 유지) */
+    --color-accent: #764BA2;
+    --color-accent-light: #9F7AEA;
+
+    /* 상태 색상 */
+    --color-success: #48BB78;
+    --color-warning: #ED8936;
+    --color-error: #F56565;
+    --color-info: #4299E1;
+
+    /* 그림자 (Stone 톤 기반) */
+    --shadow-sm: 0 1px 3px rgba(28, 25, 23, 0.08);
+    --shadow-md: 0 4px 6px rgba(28, 25, 23, 0.1);
+    --shadow-lg: 0 10px 15px rgba(28, 25, 23, 0.1);
+    --shadow-xl: 0 20px 25px rgba(28, 25, 23, 0.15);
+    --shadow-accent: 0 10px 30px rgba(118, 75, 162, 0.2);
+
+    /* Border */
+    --border-light: var(--stone-200);
+    --border-medium: var(--stone-300);
+    --border-dark: var(--stone-700);
+  }
+
+  [data-theme="dark"] {
+    --color-bg-primary: var(--stone-900);
+    --color-bg-secondary: var(--stone-800);
+    --color-bg-tertiary: var(--stone-700);
+    --color-text-primary: var(--stone-50);
+    --color-text-secondary: var(--stone-300);
+    --color-text-muted: var(--stone-500);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
+    --border-light: var(--stone-700);
+    --border-medium: var(--stone-600);
+    --border-dark: var(--stone-500);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* iOS 스크롤 부드럽게 */
+    -webkit-overflow-scrolling: touch;
+    /* 모바일 텍스트 선택 최적화 */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Journey theme transition */
+  body.journey-theme {
+    background-color: var(--journey-bg);
+    color: var(--journey-text);
+    transition: background-color 1s ease-in-out, color 0.5s ease-in-out;
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  .animate-fadeInUp {
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .loading-pulse {
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Jasper-style grain effect (designref.md) */
+  .jasper-art {
+    position: relative;
+    overflow: hidden;
+    filter: grayscale(100%) contrast(110%);
+  }
+
+  .jasper-art::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.15;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  .jasper-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Halftone overlay simulation */
+  .halftone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, #000 1px, transparent 1.5px);
+    background-size: 4px 4px;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Custom scrollbar */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Safe Area 처리 (iPhone 노치, Android 네비게이션 바) */
+  @supports (padding: max(0px)) {
+    .safe-top {
+      padding-top: max(1rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .safe-left {
+      padding-left: max(1rem, env(safe-area-inset-left));
+    }
+    .safe-right {
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    .safe-x {
+      padding-left: max(1rem, env(safe-area-inset-left));
+      padding-right: max(1rem, env(safe-area-inset-right));
+    }
+    .safe-y {
+      padding-top: max(1rem, env(safe-area-inset-top));
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+  }
+
+  /* 터치 최적화 */
+  .touch-manipulation {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 모바일 키보드 올라올 때 레이아웃 조정 */
+  @media (max-width: 768px) {
+    input, textarea, select {
+      font-size: 16px !important; /* iOS 줌 방지 */
+    }
+  }
+
+  /* 감소된 모션 선호 사용자 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* =========================
+   ERAS Report – Minimal & Sleek Patch
+   (append to the end of your current CSS)
+   ========================= */
+
+/* 0) Design Tokens */
+:root{
+  /* 8pt grid */
+  --s-1: 8px;
+  --s-2: 16px;
+  --s-3: 24px;
+  --s-4: 32px;
+  --s-5: 40px;
+  --s-6: 48px;
+
+  /* radius */
+  --r-1: 14px;
+  --r-2: 22px;
+  --r-3: 28px;
+  --r-4: 33px;
+
+  /* typography */
+  --font: 'Pretendard', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --title: 26px;
+  --title-lh: 34px;
+  --body: 17px;
+  --body-lh: 26px;
+  --meta: 13px;
+  --meta-lh: 18px;
+
+  /* colors */
+  --white: #ffffff;
+  --white-90: rgba(255,255,255,.90);
+  --white-70: rgba(255,255,255,.70);
+  --white-18: rgba(255,255,255,.18);
+  --white-12: rgba(255,255,255,.12);
+  --white-08: rgba(255,255,255,.08);
+
+  /* shadow (subtle) */
+  --shadow-soft: 0 8px 24px rgba(0,0,0,.14);
+  --shadow-text: 0 1px 2px rgba(0,0,0,.18);
+
+  /* blur */
+  --blur: 10px;
+}
+
+/* 1) Card base (attach this class to each report screen root) */
+.report-card{
+  position: relative;
+  width: 393px;
+  height: 852px;
+  overflow: hidden;
+  font-family: var(--font);
+}
+
+/* 2) Subtle overlay to stabilize text readability (recommended) */
+.report-card::before{
+  content:"";
+  position:absolute; inset:0;
+  /* 아주 약한 어둡기(가독성 안정) */
+  background: linear-gradient(
+    180deg,
+    rgba(0,0,0,.10) 0%,
+    rgba(0,0,0,.00) 35%,
+    rgba(0,0,0,.10) 100%
+  );
+  pointer-events:none;
+  z-index: 1;
+}
+
+/* 3) Optional: grain/noise overlay */
+.report-card.has-grain::after{
+  content:"";
+  position:absolute; inset:-20px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  opacity: .06;
+  mix-blend-mode: overlay;
+  pointer-events:none;
+  z-index: 2;
+}
+
+/* 4) Header: small meta + progress dots */
+.report-header{
+  position:absolute;
+  left: var(--s-3);
+  right: var(--s-3);
+  top: var(--s-3);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: var(--s-2);
+  z-index: 5;
+}
+
+.report-pill{
+  display:inline-flex;
+  align-items:center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--white-90);
+  font-size: var(--meta);
+  line-height: var(--meta-lh);
+  background: rgba(255,255,255,.10);
+  border: 1px solid rgba(255,255,255,.22);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+}
+
+.report-dots{
+  display:flex;
+  gap: 6px;
+  align-items:center;
+}
+
+.report-dot{
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.35);
+  transition: all 0.3s ease;
+}
+
+.report-dot.is-active{
+  width: 18px;
+  background: rgba(255,255,255,.85);
+}
+
+/* 5) Swipe hint (replace polygon) */
+.swipe-hint{
+  position:absolute;
+  left: 50%;
+  bottom: 22px;
+  transform: translateX(-50%);
+  width: 62px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.70);
+  box-shadow: 0 6px 16px rgba(0,0,0,.10);
+  opacity: .85;
+  z-index: 5;
+}
+
+/* 6) Glass panel (apply to text containers to reduce heavy text-shadow use) */
+.glass-panel{
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border-radius: var(--r-4);
+  padding: var(--s-3);
+}
+
+/* 7) Typography helpers */
+.t-title{
+  font-weight: 700;
+  font-size: var(--title);
+  line-height: var(--title-lh);
+  color: var(--white);
+  text-shadow: var(--shadow-text);
+  text-align:center;
+}
+
+.t-body{
+  font-weight: 400;
+  font-size: var(--body);
+  line-height: var(--body-lh);
+  color: var(--white-90);
+  text-shadow: var(--shadow-text);
+  text-align:center;
+}
+
+.t-body strong{
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* 8) Override: reduce existing heavy shadows globally inside card */
+.report-card *{
+  text-shadow: var(--shadow-text);
+}
+
+/* 9) Optional: if you must keep the old polygon nodes, just hide them */
+.report-card .polygon,
+.report-card [data-role="polygon"],
+.report-card .Polygon,
+.report-card .polygon-1,
+.report-card .polygon-2{
+  display:none !important;
+}
+
+/* =========================
+   Enhanced Card Animations
+   ========================= */
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.glass-panel {
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+.glass-panel:hover {
+  animation: none;
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced glass morphism */
+.glass-panel {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+  box-shadow:
+    0 8px 32px 0 rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Animated gradient background (optional for highlight page) */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Progress dots enhancement */
+.report-dot {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.report-dot.is-active {
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth transitions */
+* {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Better text rendering */
+.t-title,
+.t-body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Frosted glass effect */
+.frosted-glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
