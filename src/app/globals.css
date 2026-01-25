@@ -9,7 +9,7 @@
   font-style: normal;
   font-display: swap;
   src: url('/fonts/Eulyoo1945-Regular.woff2') format('woff2'),
-       url('/fonts/Eulyoo1945-Regular.woff') format('woff');
+    url('/fonts/Eulyoo1945-Regular.woff') format('woff');
 }
 
 @font-face {
@@ -18,7 +18,7 @@
   font-style: normal;
   font-display: swap;
   src: url('/fonts/Eulyoo1945-SemiBold.woff2') format('woff2'),
-       url('/fonts/Eulyoo1945-SemiBold.woff') format('woff');
+    url('/fonts/Eulyoo1945-SemiBold.woff') format('woff');
 }
 
 @layer base {
@@ -120,6 +120,7 @@
 }
 
 @layer utilities {
+
   /* Animations */
   .animate-fadeInUp {
     animation: fadeInUp 0.3s ease-out;
@@ -130,6 +131,7 @@
       opacity: 0;
       transform: translateY(20px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -141,8 +143,15 @@
   }
 
   @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.5; }
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.5;
+    }
   }
 
   /* Jasper-style grain effect (designref.md) */
@@ -208,19 +217,24 @@
     .safe-top {
       padding-top: max(1rem, env(safe-area-inset-top));
     }
+
     .safe-bottom {
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
     }
+
     .safe-left {
       padding-left: max(1rem, env(safe-area-inset-left));
     }
+
     .safe-right {
       padding-right: max(1rem, env(safe-area-inset-right));
     }
+
     .safe-x {
       padding-left: max(1rem, env(safe-area-inset-left));
       padding-right: max(1rem, env(safe-area-inset-right));
     }
+
     .safe-y {
       padding-top: max(1rem, env(safe-area-inset-top));
       padding-bottom: max(1rem, env(safe-area-inset-bottom));
@@ -235,13 +249,18 @@
 
   /* 모바일 키보드 올라올 때 레이아웃 조정 */
   @media (max-width: 768px) {
-    input, textarea, select {
-      font-size: 16px !important; /* iOS 줌 방지 */
+
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+      /* iOS 줌 방지 */
     }
   }
 
   /* 감소된 모션 선호 사용자 */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -258,7 +277,7 @@
    ========================= */
 
 /* 0) Design Tokens */
-:root{
+:root {
   /* 8pt grid */
   --s-1: 8px;
   --s-2: 16px;
@@ -284,22 +303,22 @@
 
   /* colors */
   --white: #ffffff;
-  --white-90: rgba(255,255,255,.90);
-  --white-70: rgba(255,255,255,.70);
-  --white-18: rgba(255,255,255,.18);
-  --white-12: rgba(255,255,255,.12);
-  --white-08: rgba(255,255,255,.08);
+  --white-90: rgba(255, 255, 255, .90);
+  --white-70: rgba(255, 255, 255, .70);
+  --white-18: rgba(255, 255, 255, .18);
+  --white-12: rgba(255, 255, 255, .12);
+  --white-08: rgba(255, 255, 255, .08);
 
   /* shadow (subtle) */
-  --shadow-soft: 0 8px 24px rgba(0,0,0,.14);
-  --shadow-text: 0 1px 2px rgba(0,0,0,.18);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, .14);
+  --shadow-text: 0 1px 2px rgba(0, 0, 0, .18);
 
   /* blur */
   --blur: 10px;
 }
 
 /* 1) Card base (attach this class to each report screen root) */
-.report-card{
+.report-card {
   position: relative;
   width: 393px;
   height: 852px;
@@ -308,97 +327,97 @@
 }
 
 /* 2) Subtle overlay to stabilize text readability (recommended) */
-.report-card::before{
-  content:"";
-  position:absolute; inset:0;
+.report-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
   /* 아주 약한 어둡기(가독성 안정) */
-  background: linear-gradient(
-    180deg,
-    rgba(0,0,0,.10) 0%,
-    rgba(0,0,0,.00) 35%,
-    rgba(0,0,0,.10) 100%
-  );
-  pointer-events:none;
+  background: linear-gradient(180deg,
+      rgba(0, 0, 0, .10) 0%,
+      rgba(0, 0, 0, .00) 35%,
+      rgba(0, 0, 0, .10) 100%);
+  pointer-events: none;
   z-index: 1;
 }
 
 /* 3) Optional: grain/noise overlay */
-.report-card.has-grain::after{
-  content:"";
-  position:absolute; inset:-20px;
+.report-card.has-grain::after {
+  content: "";
+  position: absolute;
+  inset: -20px;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
   background-size: 240px 240px;
   opacity: .06;
   mix-blend-mode: overlay;
-  pointer-events:none;
+  pointer-events: none;
   z-index: 2;
 }
 
 /* 4) Header: small meta + progress dots */
-.report-header{
-  position:absolute;
+.report-header {
+  position: absolute;
   left: var(--s-3);
   right: var(--s-3);
   top: var(--s-3);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--s-2);
   z-index: 5;
 }
 
-.report-pill{
-  display:inline-flex;
-  align-items:center;
+.report-pill {
+  display: inline-flex;
+  align-items: center;
   padding: 8px 12px;
   border-radius: 999px;
   color: var(--white-90);
   font-size: var(--meta);
   line-height: var(--meta-lh);
-  background: rgba(255,255,255,.10);
-  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255, 255, 255, .10);
+  border: 1px solid rgba(255, 255, 255, .22);
   backdrop-filter: blur(var(--blur));
   -webkit-backdrop-filter: blur(var(--blur));
 }
 
-.report-dots{
-  display:flex;
+.report-dots {
+  display: flex;
   gap: 6px;
-  align-items:center;
+  align-items: center;
 }
 
-.report-dot{
+.report-dot {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: rgba(255,255,255,.35);
+  background: rgba(255, 255, 255, .35);
   transition: all 0.3s ease;
 }
 
-.report-dot.is-active{
+.report-dot.is-active {
   width: 18px;
-  background: rgba(255,255,255,.85);
+  background: rgba(255, 255, 255, .85);
 }
 
 /* 5) Swipe hint (replace polygon) */
-.swipe-hint{
-  position:absolute;
+.swipe-hint {
+  position: absolute;
   left: 50%;
   bottom: 22px;
   transform: translateX(-50%);
   width: 62px;
   height: 5px;
   border-radius: 999px;
-  background: rgba(255,255,255,.70);
-  box-shadow: 0 6px 16px rgba(0,0,0,.10);
+  background: rgba(255, 255, 255, .70);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .10);
   opacity: .85;
   z-index: 5;
 }
 
 /* 6) Glass panel (apply to text containers to reduce heavy text-shadow use) */
-.glass-panel{
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.22);
+.glass-panel {
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .22);
   box-shadow: var(--shadow-soft);
   backdrop-filter: blur(var(--blur));
   -webkit-backdrop-filter: blur(var(--blur));
@@ -407,31 +426,31 @@
 }
 
 /* 7) Typography helpers */
-.t-title{
+.t-title {
   font-weight: 700;
   font-size: var(--title);
   line-height: var(--title-lh);
   color: var(--white);
   text-shadow: var(--shadow-text);
-  text-align:center;
+  text-align: center;
 }
 
-.t-body{
+.t-body {
   font-weight: 400;
   font-size: var(--body);
   line-height: var(--body-lh);
   color: var(--white-90);
   text-shadow: var(--shadow-text);
-  text-align:center;
+  text-align: center;
 }
 
-.t-body strong{
+.t-body strong {
   font-weight: 700;
   color: var(--white);
 }
 
 /* 8) Override: reduce existing heavy shadows globally inside card */
-.report-card *{
+.report-card * {
   text-shadow: var(--shadow-text);
 }
 
@@ -440,8 +459,8 @@
 .report-card [data-role="polygon"],
 .report-card .Polygon,
 .report-card .polygon-1,
-.report-card .polygon-2{
-  display:none !important;
+.report-card .polygon-2 {
+  display: none !important;
 }
 
 /* =========================
@@ -449,9 +468,12 @@
    ========================= */
 
 @keyframes cardFloat {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -461,6 +483,7 @@
   0% {
     background-position: -1000px 0;
   }
+
   100% {
     background-position: 1000px 0;
   }
@@ -481,11 +504,9 @@ html {
 
 /* Enhanced glass morphism */
 .glass-panel {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.08) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.08) 100%);
   box-shadow:
     0 8px 32px 0 rgba(0, 0, 0, 0.2),
     inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
@@ -496,9 +517,11 @@ html {
   0% {
     background-position: 0% 50%;
   }
+
   50% {
     background-position: 100% 50%;
   }
+
   100% {
     background-position: 0% 50%;
   }
@@ -546,12 +569,14 @@ html {
 
 /* UI Frame 배경 이미지 컨테이너 */
 .survey-bg-frame {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   background: #FFFFFF;
   box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  height: 100%;
 }
 
 /* 단일 배경 이미지 오브젝트 (center 기준 anchor) */
@@ -559,25 +584,22 @@ html {
   position: absolute;
   left: 50%;
   top: 50%;
-  
+
   width: var(--bg-w, 486px);
   height: var(--bg-h, 867px);
-  
+
   transform:
-    translate(-50%, -50%)
-    translate(var(--bg-x, 0px), var(--bg-y, 0px))
-    rotate(var(--bg-r, 0deg))
-    scale(var(--bg-s, 1));
-  
-  background: url('/images/section-bg.png') center / cover no-repeat;
+    translate(-50%, -50%) translate(var(--bg-x, 0px), var(--bg-y, 0px)) rotate(var(--bg-r, 0deg)) scale(var(--bg-s, 1));
+
+  background: url('/images/BG_upscaled.png') center / cover no-repeat;
   border-radius: 47px;
   filter: blur(var(--bg-blur, 0px));
-  
+
   transition:
     transform 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
     width 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
     height 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
     filter 1.4s ease;
-  
+
   will-change: transform, width, height, filter;
 }

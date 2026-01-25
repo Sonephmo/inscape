@@ -13,9 +13,17 @@ if (!OPENAI_API_KEY) {
 }
 
 // OpenAI 클라이언트 생성
-export const openai = new OpenAI({
-  apiKey: OPENAI_API_KEY,
-})
+const getOpenAI = () => {
+  const apiKey = process.env.OPENAI_API_KEY
+
+  if (!apiKey) {
+    console.warn('Warning: OPENAI_API_KEY is not set. GPT Image generation will fail.')
+  }
+
+  return new OpenAI({
+    apiKey: apiKey || 'dummy-key-for-build',
+  })
+}
 
 // fal-ai 클라이언트 설정
 const FAL_KEY = process.env.FAL_KEY
@@ -99,7 +107,7 @@ ${basePrompt}
 [개인화된 전체 프롬프트]`
 
   try {
-    const response = await openai.chat.completions.create({
+    const response = await getOpenAI().chat.completions.create({
       model: 'gpt-4o-mini',
       messages: [
         { role: 'system', content: systemPrompt },
@@ -238,7 +246,7 @@ export async function generateImageWithGPT(
  */
 export async function testOpenAIConnection(): Promise<boolean> {
   try {
-    const response = await openai.models.list()
+    const response = await getOpenAI().models.list()
     console.log('✅ OpenAI 연결 성공')
     return true
   } catch (error) {

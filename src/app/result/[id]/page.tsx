@@ -43,7 +43,7 @@ export default function ResultPage({ params }: { params: { id: string } }) {
 
   useEffect(() => {
     setStage('result')
-  }, [])
+  }, [setStage])
 
   useEffect(() => {
     const fetchResult = async () => {
@@ -58,7 +58,7 @@ export default function ResultPage({ params }: { params: { id: string } }) {
         // 로컬 스토리지에서 이미지 정보 확인
         const storedImageKey = `selectedImage_${params.id}`
         const storedImageData = localStorage.getItem(storedImageKey)
-        
+
         let imageData = null
         if (storedImageData) {
           try {
@@ -99,22 +99,22 @@ export default function ResultPage({ params }: { params: { id: string } }) {
 
     // 2. localStorage의 모든 관련 데이터 삭제
     const keysToRemove: string[] = []
-    
+
     // 모든 localStorage 키 확인하여 관련 데이터 삭제
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
       if (key) {
         // ERAS 세션 관련
-        if (key.startsWith('eras') || 
-            key.startsWith('selectedImage_') ||
-            key === 'inscape-test-storage' ||
-            key.includes('session') ||
-            key.includes('result')) {
+        if (key.startsWith('eras') ||
+          key.startsWith('selectedImage_') ||
+          key === 'inscape-test-storage' ||
+          key.includes('session') ||
+          key.includes('result')) {
           keysToRemove.push(key)
         }
       }
     }
-    
+
     // 관련 키 모두 삭제
     keysToRemove.forEach(key => {
       localStorage.removeItem(key)
@@ -161,7 +161,7 @@ export default function ResultPage({ params }: { params: { id: string } }) {
   const normalizedErasType = convertCodeToErasType(result.erasType)
   const typeInfo = getTypeInfo(normalizedErasType as any)
   const interpretation = getInterpretation(normalizedErasType)
-  
+
   // typeInfo가 없으면 기본값 사용
   if (!typeInfo) {
     console.error('TypeInfo not found for:', result.erasType, '->', normalizedErasType)
@@ -218,7 +218,7 @@ export default function ResultPage({ params }: { params: { id: string } }) {
               <div className="inline-block px-4 py-2 bg-white/10 backdrop-blur-sm rounded-full border border-white/20">
                 <span className="text-sm font-medium">ERAS 감정 프로필</span>
               </div>
-              
+
               <div>
                 <div className="text-7xl mb-4">{typeInfo?.emoji || '🎨'}</div>
                 <h1 className="text-5xl md:text-6xl font-bold mb-4 leading-tight">
@@ -261,9 +261,8 @@ export default function ResultPage({ params }: { params: { id: string } }) {
                         </div>
                         <div className="h-2 bg-white/10 rounded-full overflow-hidden">
                           <div
-                            className={`h-full transition-all ${
-                              isPositive ? 'bg-gradient-to-r from-green-400 to-emerald-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'
-                            }`}
+                            className={`h-full transition-all ${isPositive ? 'bg-gradient-to-r from-green-400 to-emerald-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'
+                              }`}
                             style={{ width: `${Math.max(0, Math.min(100, percentage))}%` }}
                           />
                         </div>

@@ -81,9 +81,12 @@ export default function ReportPage({ params }: { params: { id: string } }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const fanContainerRef = useRef<HTMLDivElement>(null)
 
+  // Safe access to cards for hooks
+  const cards = result ? (reportCards[result.erasType] || []) : []
+
   useEffect(() => {
     setStage('result')
-  }, [])
+  }, [setStage])
 
   useEffect(() => {
     const fetchResult = async () => {
@@ -97,7 +100,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
 
         const storedImageKey = `selectedImage_${params.id}`
         const storedImageData = localStorage.getItem(storedImageKey)
-        
+
         let imageData = null
         if (storedImageData) {
           try {
@@ -145,7 +148,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
   // 상하 스크롤 시 현재 카드 인덱스 업데이트
   useEffect(() => {
     if (!containerRef.current) return
-    
+
     const handleScroll = () => {
       if (!containerRef.current) return
       const scrollTop = containerRef.current.scrollTop
@@ -153,10 +156,15 @@ export default function ReportPage({ params }: { params: { id: string } }) {
       const newIndex = Math.round(scrollTop / cardHeight)
       setCurrentCardIndex(newIndex)
     }
-    
-    containerRef.current.addEventListener('scroll', handleScroll)
+
+    const container = containerRef.current
+    if (container) {
+      container.addEventListener('scroll', handleScroll)
+    }
     return () => {
-      containerRef.current?.removeEventListener('scroll', handleScroll)
+      if (container) {
+        container.removeEventListener('scroll', handleScroll)
+      }
     }
   }, [])
 
@@ -168,6 +176,44 @@ export default function ReportPage({ params }: { params: { id: string } }) {
       behavior: 'smooth'
     })
   }, [currentCardIndex])
+
+  // 카드 팬 레이아웃 계산 (Moved from bottom to satisfy hook rules)
+  useEffect(() => {
+    if (!fanContainerRef.current) return
+
+    const handlePointerDown = (e: PointerEvent) => {
+      setDragStartX(e.clientX)
+      setIsDragging(true)
+    }
+
+    const handlePointerUp = (e: PointerEvent) => {
+      if (!isDragging) return
+
+      const dx = e.clientX - dragStartX
+      if (dx > 60 && fanCenterIndex > 0) {
+        setFanCenterIndex(fanCenterIndex - 1)
+      }
+      if (dx < -60 && fanCenterIndex < cards.length - 1) {
+        setFanCenterIndex(fanCenterIndex + 1)
+      }
+
+      setIsDragging(false)
+    }
+
+    // Note: checking containerRef inside effect is safe, but we need to be careful about cleanup
+    const container = fanContainerRef.current
+    if (container) {
+      container.addEventListener('pointerdown', handlePointerDown)
+    }
+    window.addEventListener('pointerup', handlePointerUp)
+
+    return () => {
+      if (container) {
+        container.removeEventListener('pointerdown', handlePointerDown)
+      }
+      window.removeEventListener('pointerup', handlePointerUp)
+    }
+  }, [isDragging, dragStartX, fanCenterIndex, cards.length])
 
   if (isLoading) {
     return (
@@ -199,7 +245,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
 
   const typeInfo = getTypeInfo(result.erasType as any)
   const detailedReport = getDetailedReport(result.erasType)
-  const cards = reportCards[result.erasType] || []
+  // cards is defined at top level
   const gradient = typeGradients[result.erasType] || typeGradients['SRKV']
   const totalCards = cards.length
 
@@ -230,7 +276,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
   if (useDetailedReport && detailedReport) {
     const userSelectedSituation = emotionSurvey?.userSelectedSituation
     const userEmotionWord = emotionSurvey?.userEmotionWord
-    
+
     const processedWelcomeMessage = replaceReportVariables(
       detailedReport.welcomeMessage,
       userSelectedSituation,
@@ -375,38 +421,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
     '정서를 유지하고 회복하기 위한 전략입니다.'
   ]
 
-  // 카드 팬 레이아웃 계산
-  useEffect(() => {
-    if (!fanContainerRef.current) return
 
-    const handlePointerDown = (e: PointerEvent) => {
-      setDragStartX(e.clientX)
-      setIsDragging(true)
-    }
-
-    const handlePointerUp = (e: PointerEvent) => {
-      if (!isDragging) return
-
-      const dx = e.clientX - dragStartX
-      if (dx > 60 && fanCenterIndex > 0) {
-        setFanCenterIndex(fanCenterIndex - 1)
-      }
-      if (dx < -60 && fanCenterIndex < cards.length - 1) {
-        setFanCenterIndex(fanCenterIndex + 1)
-      }
-
-      setIsDragging(false)
-    }
-
-    const container = fanContainerRef.current
-    container.addEventListener('pointerdown', handlePointerDown)
-    window.addEventListener('pointerup', handlePointerUp)
-
-    return () => {
-      container.removeEventListener('pointerdown', handlePointerDown)
-      window.removeEventListener('pointerup', handlePointerUp)
-    }
-  }, [isDragging, dragStartX, fanCenterIndex, cards.length])
 
   // 배경 패럴랙스 효과 제거
 
@@ -415,16 +430,14 @@ export default function ReportPage({ params }: { params: { id: string } }) {
       {/* 배경 (Section_BG.png 꽉 채우기) */}
       <div
         ref={containerRef}
-        className="fixed inset-0 z-[-70]"
+        className="absolute inset-0 z-[-70]"
         style={{
-          backgroundImage: 'url(/images/section-bg.png)',
+          backgroundImage: 'url(/images/BG_upscaled.png)',
           backgroundSize: 'cover',
           backgroundPosition: 'center center',
           backgroundRepeat: 'no-repeat',
-          minWidth: '100vw',
-          minHeight: '100vh',
-          width: '100vw',
-          height: '100vh',
+          width: '100%',
+          height: '100%',
         }}
       >
         {/* 어두운 오버레이 (텍스트 가독성을 위해) */}
@@ -490,9 +503,8 @@ export default function ReportPage({ params }: { params: { id: string } }) {
             return (
               <div
                 key={card.id}
-                className={`fan-card absolute left-1/2 bottom-0 w-[150px] h-[220px] rounded-[18px] flex items-end justify-center p-4 font-semibold cursor-grab ${
-                  isCenter ? 'z-10' : 'z-0'
-                }`}
+                className={`fan-card absolute left-1/2 bottom-0 w-[150px] h-[220px] rounded-[18px] flex items-end justify-center p-4 font-semibold cursor-grab ${isCenter ? 'z-10' : 'z-0'
+                  }`}
                 style={{
                   transform: isCenter
                     ? 'translate(-50%, -50px) scale(1.08)'
@@ -513,7 +525,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
       {/* 카드 상세 모달 */}
       {selectedCardIndex !== null && cards[selectedCardIndex] && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-6 bg-black/80 backdrop-blur-sm w-full max-w-[480px] mx-auto left-0 right-0"
           onClick={() => setSelectedCardIndex(null)}
         >
           <div
@@ -527,7 +539,7 @@ export default function ReportPage({ params }: { params: { id: string } }) {
                 className="absolute top-4 right-4 text-white/70 hover:text-white"
               >
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
                 </svg>
               </button>
 

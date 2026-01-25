@@ -72,7 +72,7 @@ export default function SurveyBackground({ step }: SurveyBackgroundProps) {
 
   useEffect(() => {
     setCurrentVariant(variants[stepKey])
-  }, [step])
+  }, [step, stepKey])
 
   return (
     <div className={styles.frame}>

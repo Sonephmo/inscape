@@ -15,6 +15,7 @@ interface JourneyThemes {
   transition: ThemeColors
   select: ThemeColors
   result: ThemeColors
+  loading: ThemeColors
 }
 
 const journeyThemes: JourneyThemes = {
@@ -24,38 +25,38 @@ const journeyThemes: JourneyThemes = {
     accent: '#44403c',
   },
   surveySections: [
-    { 
-      bg: '#292524', 
+    {
+      bg: '#292524',
       text: '#f5f5f4',
       gradient: 'linear-gradient(113.58deg, #100730 0%, #090517 100.86%)'
     }, // Section 1
-    { 
-      bg: '#44403c', 
+    {
+      bg: '#44403c',
       text: '#f5f5f4',
       gradient: 'linear-gradient(113.58deg, #160B39 0%, #392F5C 100.86%)'
     }, // Section 2
-    { 
-      bg: '#57534e', 
+    {
+      bg: '#57534e',
       text: '#fafaf9',
       gradient: 'linear-gradient(113.58deg, #271562 0%, #493B7A 100.86%)'
     }, // Section 3
-    { 
-      bg: '#78716c', 
+    {
+      bg: '#78716c',
       text: '#fafaf9',
       gradient: 'linear-gradient(113.58deg, #271562 0%, #493B7A 50.91%)'
     }, // Section 4
-    { 
-      bg: '#a8a29e', 
+    {
+      bg: '#a8a29e',
       text: '#1c1917',
       gradient: 'linear-gradient(113.58deg, #3E2982 0%, #5D5087 50.91%, #656DB6 100.86%)'
     }, // Section 5
-    { 
-      bg: '#d6d3d1', 
+    {
+      bg: '#d6d3d1',
       text: '#1c1917',
       gradient: 'linear-gradient(134.5deg, #3E2982 28.73%, #6C56B3 75.89%, #6367B0 101.4%)'
     }, // Section 6
-    { 
-      bg: '#e7e5e4', 
+    {
+      bg: '#e7e5e4',
       text: '#1c1917',
       gradient: 'linear-gradient(134.5deg, #3E2982 28.73%, #6C56B3 75.89%, #6367B0 101.4%)'
     }, // Section 7
@@ -73,9 +74,14 @@ const journeyThemes: JourneyThemes = {
     text: '#1A1A1A',
     accent: '#EBE9E4',
   },
+  loading: {
+    bg: '#0B0B0F',
+    text: '#FFFFFF',
+    accent: '#FAE4AB',
+  },
 }
 
-type JourneyStage = 'intro' | 'survey' | 'transition' | 'select' | 'result'
+type JourneyStage = 'intro' | 'survey' | 'transition' | 'select' | 'result' | 'loading'
 
 interface JourneyThemeContextType {
   currentTheme: ThemeColors
@@ -112,6 +118,9 @@ export function JourneyThemeProvider({ children }: { children: React.ReactNode }
       case 'result':
         theme = journeyThemes.result
         break
+      case 'loading':
+        theme = journeyThemes.loading
+        break
       default:
         theme = journeyThemes.intro
     }
@@ -122,7 +131,7 @@ export function JourneyThemeProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     // Only run on client-side to avoid hydration mismatch
     if (typeof window === 'undefined') return
-    
+
     // Apply theme to CSS variables
     document.documentElement.style.setProperty('--journey-bg', currentTheme.bg)
     document.documentElement.style.setProperty('--journey-text', currentTheme.text)

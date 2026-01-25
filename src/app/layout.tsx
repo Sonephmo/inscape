@@ -38,9 +38,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="ko">
-      <body className="min-h-screen">
+      <body className="min-h-screen bg-[#0a0a0a] flex justify-center items-stretch touch-manipulation">
         <JourneyThemeProvider>
-          {children}
+          <div className="w-full max-w-[480px] min-h-screen relative shadow-2xl overflow-x-hidden bg-background mx-auto">
+            {children}
+          </div>
         </JourneyThemeProvider>
       </body>
     </html>
