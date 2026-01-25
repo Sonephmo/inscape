@@ -2,6 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Eulyoo1945 폰트 등록 */
+@font-face {
+  font-family: 'Eulyoo1945';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Eulyoo1945-Regular.woff2') format('woff2'),
+       url('/fonts/Eulyoo1945-Regular.woff') format('woff');
+}
+
+@font-face {
+  font-family: 'Eulyoo1945';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/Eulyoo1945-SemiBold.woff2') format('woff2'),
+       url('/fonts/Eulyoo1945-SemiBold.woff') format('woff');
+}
+
 @layer base {
   :root {
     /* Journey theme variables (dynamically updated) */
@@ -58,6 +77,9 @@
     --border-light: var(--stone-200);
     --border-medium: var(--stone-300);
     --border-dark: var(--stone-700);
+
+    /* 폰트 */
+    --font-eulyoo: 'Eulyoo1945', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   [data-theme="dark"] {
@@ -515,4 +537,47 @@ html {
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* =========================
+   Survey Background Image Transition
+   (Transform 기반 자연스러운 섹션 전환)
+   ========================= */
+
+/* UI Frame 배경 이미지 컨테이너 */
+.survey-bg-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #FFFFFF;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* 단일 배경 이미지 오브젝트 (center 기준 anchor) */
+.survey-bg-image {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  
+  width: var(--bg-w, 486px);
+  height: var(--bg-h, 867px);
+  
+  transform:
+    translate(-50%, -50%)
+    translate(var(--bg-x, 0px), var(--bg-y, 0px))
+    rotate(var(--bg-r, 0deg))
+    scale(var(--bg-s, 1));
+  
+  background: url('/images/section-bg.png') center / cover no-repeat;
+  border-radius: 47px;
+  filter: blur(var(--bg-blur, 0px));
+  
+  transition:
+    transform 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
+    width 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
+    height 1.4s cubic-bezier(0.4, 0.0, 0.2, 1),
+    filter 1.4s ease;
+  
+  will-change: transform, width, height, filter;
 }

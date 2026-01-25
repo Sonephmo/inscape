@@ -19,6 +19,8 @@ const defaultEmotionSurvey: EmotionSurveyAnswers = {
   stressLevel: '',
   energyState: '',
   personalMessage: '',
+  userEmotionWord: '',
+  userSelectedSituation: '',
 }
 
 interface TestState {

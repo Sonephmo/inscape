@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>ERAS Flow – Final</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+/* =====================
+   기본 리셋
+===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Pretendard", system-ui, sans-serif;
+}
+
+body {
+  min-height: 220vh;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* =====================
+   배경 패럴럭스
+===================== */
+.bg-parallax {
+  position: fixed;
+  inset: -60%;
+  background: url("bg.png") center / cover no-repeat;
+  z-index: -70;
+
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  transition: transform 0.12s ease-out;
+}
+
+.bg-parallax::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(10,20,50,.35),
+    rgba(0,0,0,.9)
+  );
+}
+
+/* =====================
+   상단 카드 스테이지
+===================== */
+.stage {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-wrap {
+  perspective: 1200px;
+}
+
+.card {
+  width: 260px;
+  height: 380px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(.4,0,.2,1);
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg) scale(1.15);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.7);
+}
+
+/* 카드 뒷면 */
+.back {
+  background: url("card-back.png") center / cover no-repeat;
+}
+
+/* 카드 앞면 */
+.front {
+  transform: rotateY(180deg);
+  background: url("card-frame.png") center / cover no-repeat;
+  padding: 14px;
+}
+
+.front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* =====================
+   설명 카드
+===================== */
+.info {
+  max-width: 720px;
+  margin: 80px auto 0;
+  padding: 40px;
+  border-radius: 22px;
+  background: linear-gradient(
+    rgba(20,30,55,.9),
+    rgba(10,15,30,.95)
+  );
+  box-shadow:
+    0 0 0 2px rgba(255,215,120,.6),
+    0 0 40px rgba(255,215,120,.25);
+}
+
+.info h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.info p {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* =====================
+   카드 팬 (스와이프)
+===================== */
+.card-fan {
+  position: relative;
+  height: 360px;
+  margin-top: 40px;
+  touch-action: pan-y;
+}
+
+.fan-card {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150px;
+  height: 220px;
+  background: url("card.png") center / cover no-repeat;
+  border-radius: 18px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+
+  font-weight: 600;
+  cursor: grab;
+
+  transition: transform .45s cubic-bezier(.4,0,.2,1);
+}
+
+.fan-card.center {
+  transform: translate(-50%, -50px) scale(1.08);
+  z-index: 10;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 배경 -->
+<div class="bg-parallax" id="bgParallax"></div>
+
+<!-- 1~2단계 : 카드 뒤집기 -->
+<section class="stage">
+  <div class="card-wrap">
+    <div class="card" id="mainCard">
+      <div class="face back"></div>
+      <div class="face front">
+        <img src="portrait.png" alt="portrait">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3단계 : 설명 + 스와이프 카드 -->
+<section id="report">
+
+  <div class="info">
+    <h3 id="infoTitle"></h3>
+    <p id="infoDesc"></p>
+  </div>
+
+  <div class="card-fan" id="fan"></div>
+
+</section>
+
+<script>
+/* =====================
+   배경 패럴럭스
+===================== */
+(() => {
+  const bg = document.getElementById("bgParallax");
+  if (!bg) return;
+
+  const strength = 20;
+
+  window.addEventListener("mousemove", (e) => {
+    const xRatio = (e.clientX / window.innerWidth) - 0.5;
+    const yRatio = (e.clientY / window.innerHeight) - 0.5;
+
+    bg.style.transform =
+      `translate3d(${-xRatio * strength}px, ${-yRatio * strength}px, 0)`;
+  });
+})();
+
+/* =====================
+   카드 뒤집기
+===================== */
+const mainCard = document.getElementById("mainCard");
+mainCard.onclick = () => {
+  mainCard.classList.add("flipped");
+  setTimeout(() => {
+    window.scrollTo({
+      top: window.innerHeight,
+      behavior: "smooth"
+    });
+  }, 900);
+};
+
+/* =====================
+   스와이프 카드 팬
+===================== */
+const data = [
+  { title: "기질과 상태 요인", desc: "정서 반응의 기본 바탕이 되는 기질과 상태입니다." },
+  { title: "감정 처리 과정", desc: "감정을 인식·해석·조절하는 내부 과정입니다." },
+  { title: "종합 정서 반응 방식", desc: "자극부터 회복까지 통합된 정서 작동 패턴입니다." },
+  { title: "대인관계 패턴", desc: "관계 속 감정 교환과 경계 설정 방식입니다." },
+  { title: "정서 관리 방향", desc: "정서를 유지하고 회복하기 위한 전략입니다." }
+];
+
+const fan = document.getElementById("fan");
+const titleEl = document.getElementById("infoTitle");
+const descEl = document.getElementById("infoDesc");
+
+let center = 2;
+let startX = 0;
+let dragging = false;
+
+const cards = data.map(d => {
+  const el = document.createElement("div");
+  el.className = "fan-card";
+  el.innerHTML = d.title.replace(" ", "<br>");
+  fan.appendChild(el);
+  return el;
+});
+
+function layout() {
+  cards.forEach((c, i) => {
+    const offset = i - center;
+    const x = offset * 140;
+    const y = Math.abs(offset) * -20;
+    const r = offset * 10;
+
+    c.classList.toggle("center", offset === 0);
+    c.style.transform =
+      offset === 0
+        ? `translate(-50%, -50px) scale(1.08)`
+        : `translate(calc(-50% + ${x}px), ${y}px) rotate(${r}deg)`;
+  });
+
+  titleEl.textContent = data[center].title;
+  descEl.textContent = data[center].desc;
+}
+
+fan.addEventListener("pointerdown", e => {
+  startX = e.clientX;
+  dragging = true;
+});
+
+window.addEventListener("pointerup", e => {
+  if (!dragging) return;
+
+  const dx = e.clientX - startX;
+  if (dx > 60 && center > 0) center--;
+  if (dx < -60 && center < cards.length - 1) center++;
+
+  dragging = false;
+  layout();
+});
+
+layout();
+</script>
+
+</body>
+</html>

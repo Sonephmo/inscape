@@ -1,0 +1,21 @@
+/* UI_3 */
+
+position: relative;
+width: 393px;
+height: 852px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+
+/* image 18 */
+
+position: absolute;
+width: 773.51px;
+height: 1378.72px;
+left: -188.97px;
+top: -322.76px;
+
+background: url(image.png);
+border-radius: 47px;
+transform: rotate(-0.85deg);

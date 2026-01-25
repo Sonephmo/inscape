@@ -5,6 +5,8 @@ import { useRouter } from 'next/navigation'
 import { highlightCards } from '@/data/highlightCards'
 import { useJourneyTheme } from '@/lib/contexts/JourneyThemeContext'
 import { convertCodeToErasType } from '@/data/erasReferences'
+import { replaceReportVariables } from '@/data/detailedReports'
+import { EmotionSurveyAnswers } from '@/data/emotionSurvey'
 
 interface ResultData {
   id: string
@@ -70,6 +72,7 @@ export default function HighlightPage({ params }: { params: { id: string } }) {
   const [error, setError] = useState<string | null>(null)
   const [currentCardIndex, setCurrentCardIndex] = useState(0)
   const [direction, setDirection] = useState<'up' | 'down'>('down')
+  const [emotionSurvey, setEmotionSurvey] = useState<EmotionSurveyAnswers | null>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const touchStateRef = useRef<TouchState | null>(null)
   const [visibleParagraphs, setVisibleParagraphs] = useState<number[]>([])
@@ -92,6 +95,19 @@ export default function HighlightPage({ params }: { params: { id: string } }) {
         }
 
         setResult(data.result)
+
+        // 감정 설문 응답 가져오기 (localStorage에서)
+        const storedEmotionSurvey = localStorage.getItem('inscape-test-storage')
+        if (storedEmotionSurvey) {
+          try {
+            const parsed = JSON.parse(storedEmotionSurvey)
+            if (parsed.state?.emotionSurvey) {
+              setEmotionSurvey(parsed.state.emotionSurvey)
+            }
+          } catch (e) {
+            console.warn('감정 설문 응답 파싱 실패:', e)
+          }
+        }
 
         // 세션의 생성된 이미지들을 가져오기
         if (data.result.sessionId) {
@@ -436,6 +452,12 @@ export default function HighlightPage({ params }: { params: { id: string } }) {
                   <div className="space-y-4">
                     {card.body.map((line, i) => {
                       const isVisible = visibleParagraphs.includes(i) && isActive
+                      // 변수 대체
+                      const processedLine = replaceReportVariables(
+                        line,
+                        emotionSurvey?.userSelectedSituation,
+                        emotionSurvey?.userEmotionWord
+                      )
                       return (
                         <p
                           key={i}
@@ -446,7 +468,7 @@ export default function HighlightPage({ params }: { params: { id: string } }) {
                             transform: isVisible ? 'translateY(0)' : 'translateY(20px)'
                           }}
                         >
-                          {line}
+                          {processedLine}
                         </p>
                       )
                     })}

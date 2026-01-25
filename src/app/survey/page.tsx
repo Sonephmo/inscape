@@ -8,6 +8,7 @@ import { surveySections } from '@/data/surveySections'
 import { emotionQuestions, EmotionSurveyAnswers } from '@/data/emotionSurvey'
 import { useJourneyTheme } from '@/lib/contexts/JourneyThemeContext'
 import { sectionGradients } from './sectionGradients'
+import SurveyBackground from './SurveyBackground'
 
 export default function SurveyPage() {
   const router = useRouter()
@@ -21,6 +22,7 @@ export default function SurveyPage() {
   const [error, setError] = useState<string | null>(null)
   const [showSectionMessage, setShowSectionMessage] = useState(true)
   const [isTransitioning, setIsTransitioning] = useState(false) // 섹션 전환 중 상태
+  const [showAdditionalQuestions, setShowAdditionalQuestions] = useState(false) // 추가 문항 섹션 표시 여부
   const [showDemographicForm, setShowDemographicForm] = useState(false) // 인구 통계학 폼 표시 여부
   const [showEmotionSurvey, setShowEmotionSurvey] = useState(false) // 감정 설문 표시 여부
   const [ageGroup, setAgeGroup] = useState<string>(userInfo.ageGroup || '')
@@ -34,6 +36,8 @@ export default function SurveyPage() {
     stressLevel: emotionSurvey.stressLevel || '',
     energyState: emotionSurvey.energyState || '',
     personalMessage: emotionSurvey.personalMessage || '',
+    userEmotionWord: emotionSurvey.userEmotionWord || '',
+    userSelectedSituation: emotionSurvey.userSelectedSituation || '',
   })
 
   const totalPages = surveySections.length // 7 pages (one per section)
@@ -155,11 +159,11 @@ export default function SurveyPage() {
           console.log('  ✅ Moved to section', currentSectionIndex + 2)
         }, 500)
       } else {
-        console.log('  - Last section! Moving to demographic form...')
+        console.log('  - Last section! Moving to additional questions...')
         
-        // 섹션 7에서 다음 버튼 클릭 시 인구통계학 폼으로 이동
+        // 섹션 7에서 다음 버튼 클릭 시 추가 문항 섹션으로 이동
         setShowSectionMessage(false)
-        setShowDemographicForm(true)
+        setShowAdditionalQuestions(true)
         setIsLoading(false)
       }
     } catch (error) {
@@ -316,29 +320,21 @@ export default function SurveyPage() {
     }
   }
 
-  // 섹션별 그라데이션 배경 컴포넌트
+  // 섹션별 배경 이미지 컴포넌트 (Framer Motion 기반 자연스러운 전환)
   const SectionBackground = () => {
-    const currentGradient = sectionGradients[currentSectionIndex]
-
-    return (
-      <div
-        className="fixed inset-0 z-0 transition-all duration-700 ease-in-out"
-        style={{
-          background: currentGradient
-        }}
-      />
-    )
+    return <SurveyBackground step={currentSectionIndex} />
   }
 
   return (
     <main 
-      className="min-h-screen flex items-center justify-center p-4 safe-y safe-x transition-colors duration-1000 relative overflow-y-auto"
+      className="min-h-screen flex items-center justify-center p-4 safe-y safe-x transition-colors duration-1000 relative overflow-y-auto font-eulyoo"
       style={{ 
         color: 'var(--journey-text)',
         paddingBottom: 'max(1rem, env(safe-area-inset-bottom, 1rem))',
         opacity: 1,
         backgroundColor: 'transparent',
         zIndex: 1,
+        fontFamily: 'var(--font-eulyoo)',
       }}
     >
       <SectionBackground />
@@ -346,6 +342,129 @@ export default function SurveyPage() {
         // 트랜지션 중에는 빈 화면 표시
         <div className="max-w-4xl w-full flex items-center justify-center relative z-10">
           <div className="w-16 h-16 border-4 border-white/30 border-t-white rounded-full animate-spin"></div>
+        </div>
+      ) : showAdditionalQuestions ? (
+        // 추가 문항 섹션
+        <div className="max-w-2xl w-full space-y-4 md:space-y-8 py-4 relative z-10">
+          <div className="text-center space-y-2 md:space-y-4">
+            <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold">이제 거의 다 왔습니다!</h1>
+            <p className="text-base md:text-lg opacity-80">
+              마지막으로 몇 가지 질문을 더 드릴게요
+            </p>
+          </div>
+
+          <div className="space-y-4 md:space-y-6">
+            {/* 문항 1: 사용자 감정 단어 (주관식) */}
+            <div
+              className="rounded-3xl p-6 md:p-8 space-y-4 md:space-y-5"
+              style={{
+                background: '#F4F4F4',
+                boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+                borderRadius: '26px'
+              }}
+            >
+              <label className="block text-lg md:text-xl font-semibold text-stone-900">
+                최근 1~2주 안에, 내 감정이 가장 또렷하게 느껴졌던 순간이나 장면을 하나 떠올려 적어주세요.
+              </label>
+              <p className="text-sm text-stone-600">
+                아주 짧아도 괜찮고, 그 순간이 잘 떠오르지 않아도 괜찮습니다. 그럼에도 계속 알아 차리려는 시도를 하는 것은 의미있고, 지금 이 순간이 그 순간이니까요.
+              </p>
+              <textarea
+                value={emotionAnswers.userEmotionWord || ''}
+                onChange={(e) => handleEmotionAnswer('userEmotionWord', e.target.value)}
+                placeholder="자유롭게 작성해주세요 (선택사항)"
+                className="w-full min-h-[120px] px-4 py-3 text-base border-2 rounded-xl
+                         bg-white/50 backdrop-blur-sm text-stone-900
+                         focus:outline-none transition-colors
+                         focus:border-stone-500 touch-manipulation resize-none"
+                style={{
+                  WebkitTapHighlightColor: 'transparent',
+                  borderColor: 'rgba(135, 135, 135, 0.53)'
+                }}
+              />
+            </div>
+
+            {/* 문항 2: 사용자 선택 상황 (객관식) */}
+            <div
+              className="rounded-3xl p-6 md:p-8 space-y-4 md:space-y-5"
+              style={{
+                background: '#F4F4F4',
+                boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
+                borderRadius: '26px'
+              }}
+            >
+              <label className="block text-lg md:text-xl font-semibold text-stone-900">
+                요즘 마음의 에너지를 가장 많이 쓰고 있는 주제나 상황을 골라주세요.
+              </label>
+              <div className="space-y-2 md:space-y-3">
+                {[
+                  { value: '1', label: '앞으로의 방향이나 선택을 고민하는 일 (진로, 결정, 다음 단계 등)' },
+                  { value: '2', label: '사람들과의 관계 속에서 생기는 생각들 (거리, 역할, 기대, 오해 등)' },
+                  { value: '3', label: '나 자신에 대한 생각이나 평가 (잘하고 있는지, 충분한지 등)' },
+                  { value: '4', label: '변화나 새로운 상황을 앞두고 드는 감정' },
+                  { value: '5', label: '특별한 이유 없이 마음이 자주 머무는 상태 (생각이 많아짐, 멍해짐 등)' },
+                  { value: '6', label: '특정한 하나보다는 여러 가지가 겹쳐 있는 느낌' },
+                ].map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    onClick={() => handleEmotionAnswer('userSelectedSituation', option.value)}
+                    className={`w-full min-h-[48px] px-4 md:px-6 py-3 md:py-4 rounded-xl font-medium transition-all touch-manipulation text-left ${
+                      emotionAnswers.userSelectedSituation === option.value
+                        ? 'bg-stone-900 text-white active:scale-95'
+                        : 'bg-white/50 text-stone-900 border border-stone-300 active:scale-95'
+                    }`}
+                    style={{ WebkitTapHighlightColor: 'transparent' }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {error && (
+              <div className="text-center text-sm md:text-base text-red-300 bg-red-900/20 rounded-xl p-3 md:p-4 relative z-10">
+                {error}
+              </div>
+            )}
+
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowAdditionalQuestions(false)
+                  setShowSectionMessage(true)
+                  setCurrentSectionIndex(totalPages - 1)
+                }}
+                className="flex-1 min-h-[48px] px-6 py-3 md:py-4 rounded-xl font-semibold transition-all touch-manipulation bg-white/90 text-stone-900 border border-stone-300 active:scale-95"
+                style={{ WebkitTapHighlightColor: 'transparent' }}
+              >
+                ← 이전
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  // 추가 문항 응답 저장
+                  setEmotionSurvey({
+                    userEmotionWord: emotionAnswers.userEmotionWord,
+                    userSelectedSituation: emotionAnswers.userSelectedSituation,
+                  })
+                  console.log('  - Saved additional questions:', {
+                    userEmotionWord: emotionAnswers.userEmotionWord,
+                    userSelectedSituation: emotionAnswers.userSelectedSituation,
+                  })
+                  // 인구통계 폼으로 이동
+                  setShowAdditionalQuestions(false)
+                  setShowDemographicForm(true)
+                  setError(null)
+                }}
+                className="flex-1 min-h-[48px] px-6 py-3 md:py-4 rounded-xl font-semibold transition-all touch-manipulation bg-stone-900 text-white active:scale-95 active:shadow-md"
+                style={{ WebkitTapHighlightColor: 'transparent' }}
+              >
+                다음 →
+              </button>
+            </div>
+          </div>
         </div>
       ) : showDemographicForm ? (
         // 인구 통계학 폼 표시
@@ -452,18 +571,31 @@ export default function SurveyPage() {
               </div>
             )}
 
-            <button
-              type="submit"
-              disabled={!ageGroup || !gender || !occupation}
-              className={`w-full min-h-[48px] px-6 py-3 md:py-4 rounded-xl font-semibold transition-all touch-manipulation ${
-                ageGroup && gender && occupation
-                  ? 'bg-stone-900 text-white active:scale-95 active:shadow-md'
-                  : 'bg-stone-400 opacity-50 cursor-not-allowed text-white'
-              }`}
-              style={{ WebkitTapHighlightColor: 'transparent' }}
-            >
-              다음 →
-            </button>
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setShowDemographicForm(false)
+                  setShowAdditionalQuestions(true)
+                }}
+                className="flex-1 min-h-[48px] px-6 py-3 md:py-4 rounded-xl font-semibold transition-all touch-manipulation bg-white/90 text-stone-900 border border-stone-300 active:scale-95"
+                style={{ WebkitTapHighlightColor: 'transparent' }}
+              >
+                ← 이전
+              </button>
+              <button
+                type="submit"
+                disabled={!ageGroup || !gender || !occupation}
+                className={`flex-1 min-h-[48px] px-6 py-3 md:py-4 rounded-xl font-semibold transition-all touch-manipulation ${
+                  ageGroup && gender && occupation
+                    ? 'bg-stone-900 text-white active:scale-95 active:shadow-md'
+                    : 'bg-stone-400 opacity-50 cursor-not-allowed text-white'
+                }`}
+                style={{ WebkitTapHighlightColor: 'transparent' }}
+              >
+                다음 →
+              </button>
+            </div>
           </form>
         </div>
       ) : showEmotionSurvey ? (

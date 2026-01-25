@@ -1,0 +1,22 @@
+/* UI_5 */
+
+position: relative;
+width: 393px;
+height: 852px;
+
+background: #FFFFFF;
+box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.25);
+
+
+/* image 18 */
+
+position: absolute;
+width: 1194.93px;
+height: 2129.87px;
+left: -445.62px;
+top: -820.25px;
+
+background: url(image.png);
+filter: blur(0.5px);
+border-radius: 47px;
+transform: rotate(-1.92deg);

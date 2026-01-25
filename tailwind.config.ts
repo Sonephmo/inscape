@@ -54,6 +54,7 @@ const config: Config = {
           'sans-serif',
         ],
         display: ['Playfair Display', 'serif'],
+        eulyoo: ['Eulyoo1945', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-primary': 'linear-gradient(135deg, #764BA2 0%, #5A3A7A 100%)',

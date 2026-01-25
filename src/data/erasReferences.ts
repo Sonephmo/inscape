@@ -309,9 +309,9 @@ export const ERAS_REFERENCES: Record<string, ErasReferenceConfig> = {
 }
 
 /**
- * ERAS 타입 코드를 HHHH/LLLL 형식으로 변환
- * 대문자 = High (H), 소문자 = Low (L)
- * 예: SRKV → HHHH, srkv → LLLL, SRkv → HHLL
+ * ERAS 타입 코드를 HHHH/llll 형식으로 변환
+ * 대문자 = High (H), 소문자 = Low (l)
+ * 예: SRKV → HHHH, srkv → llll, SRkv → HHll
  */
 export function convertErasTypeToCode(erasType: string): string {
   if (!erasType || erasType.length !== 4) {
@@ -322,8 +322,8 @@ export function convertErasTypeToCode(erasType: string): string {
   return erasType
     .split('')
     .map(char => {
-      // 대문자는 H, 소문자는 L
-      return char === char.toUpperCase() ? 'H' : 'L'
+      // 대문자는 H, 소문자는 l
+      return char === char.toUpperCase() ? 'H' : 'l'
     })
     .join('')
 }

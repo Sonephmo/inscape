@@ -21,6 +21,8 @@ export interface EmotionSurveyAnswers {
   stressLevel: string          // 스트레스 수준
   energyState: string          // 에너지 상태
   personalMessage: string      // 주관식 메시지
+  userEmotionWord?: string     // 최근 1~2주 안에, 내 감정이 가장 또렷하게 느껴졌던 순간이나 장면 (주관식)
+  userSelectedSituation?: string // 요즘 마음의 에너지를 가장 많이 쓰고 있는 주제나 상황 (객관식 1-6번 선택)
 }
 
 export const emotionQuestions: EmotionQuestion[] = [
@@ -106,6 +108,23 @@ export function buildEmotionContext(answers: EmotionSurveyAnswers): string {
 
   if (answers.personalMessage && answers.personalMessage.trim()) {
     context += ` Personal note: "${answers.personalMessage.trim()}"`
+  }
+
+  if (answers.userEmotionWord && answers.userEmotionWord.trim()) {
+    context += ` Recent emotional moment: "${answers.userEmotionWord.trim()}"`
+  }
+
+  if (answers.userSelectedSituation) {
+    const situationLabels: Record<string, string> = {
+      '1': 'contemplating future direction and choices',
+      '2': 'thoughts about relationships, distance, roles, expectations, misunderstandings',
+      '3': 'self-reflection and self-evaluation',
+      '4': 'emotions before changes or new situations',
+      '5': 'a state where the mind often lingers without special reason',
+      '6': 'multiple overlapping feelings rather than one specific'
+    }
+    const label = situationLabels[answers.userSelectedSituation] || answers.userSelectedSituation
+    context += ` Current energy focus: ${label}`
   }
 
   return context

@@ -1,200 +1,81 @@
-// 섹션별 배경 데이터 (CSS 기반)
-export interface Star {
-  size: number // 4 또는 12
-  left: number // px (393px 기준)
-  top: number // px (852px 기준)
-  hasBorder?: boolean // border 있는지 여부
+// 섹션별 배경 이미지 변수 (UI_0119 디자인 기반)
+// Transform 기반 자연스러운 전환을 위한 CSS 변수 값
+
+export interface SectionBackgroundVars {
+  w: number  // width (px)
+  h: number  // height (px)
+  x: number  // translateX (px) - left 값 그대로 사용
+  y: number  // translateY (px) - top 값 그대로 사용
+  r: number  // rotate (deg)
+  s: number  // scale
+  blur?: number  // filter blur (px)
 }
 
-export interface Line {
-  width: number // px
-  left: number // px (393px 기준)
-  top: number // px (852px 기준)
-  borderWidth: number // 0.7 또는 0.8 또는 1
-  transform: string // transform 값
-  hasBlur?: boolean // blur 있는지 여부
-}
-
-export interface SectionBackgroundData {
-  gradient: string
-  stars: Star[]
-  lines: Line[]
-}
-
-// 섹션 1 배경 데이터
-export const section1Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(113.58deg, #100730 0%, #090517 100.86%)',
-  stars: [
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 459 },
-  ],
-  lines: [
-    { width: 93.62, left: 206, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 206, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 110.89, left: 192, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 192, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-// 섹션 2 배경 데이터
-export const section2Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(113.58deg, #160B39 0%, #392F5C 100.86%)',
-  stars: [
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 286, top: 490 },
-    { size: 12, left: 186, top: 563 },
-  ],
-  lines: [
-    { width: 93.62, left: 206, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 206, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 110.89, left: 192, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 192, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-// 섹션 3 배경 데이터 (Section 2와 동일)
-export const section3Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(113.58deg, #271562 0%, #493B7A 100.86%)',
-  stars: [
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 285, top: 490 },
-    { size: 12, left: 185, top: 563 },
-  ],
-  lines: [
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-// 섹션 4 배경 데이터 (간단화 - 주요 요소만)
-export const section4Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(113.58deg, #271562 0%, #493B7A 50.91%)',
-  stars: [
-    { size: 12, left: 225, top: 145 },
-    { size: 12, left: 145, top: 117 },
-    { size: 12, left: 317, top: 146, hasBorder: true },
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 285, top: 490 },
-    { size: 12, left: 185, top: 563 },
-  ],
-  lines: [
-    { width: 63.29, left: 192.36, top: 150.66, borderWidth: 0.7, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)' },
-    { width: 67.31, left: 191.01, top: 149, borderWidth: 1, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)', hasBlur: true },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)' },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-// 섹션 5-7 배경 데이터 (간단화 - 주요 요소만)
-export const section5Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(113.58deg, #3E2982 0%, #5D5087 50.91%, #656DB6 100.86%)',
-  stars: [
-    { size: 12, left: 225, top: 145 },
-    { size: 12, left: 145, top: 117 },
-    { size: 12, left: 317, top: 146, hasBorder: true },
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 285, top: 490 },
-    { size: 12, left: 185, top: 563 },
-  ],
-  lines: [
-    { width: 63.29, left: 192.36, top: 150.66, borderWidth: 0.7, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)' },
-    { width: 67.31, left: 191.01, top: 149, borderWidth: 1, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)', hasBlur: true },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)' },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-export const section6Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(134.5deg, #3E2982 28.73%, #6C56B3 75.89%, #6367B0 101.4%)',
-  stars: [
-    { size: 12, left: 225, top: 145 },
-    { size: 12, left: 145, top: 117 },
-    { size: 12, left: 317, top: 146, hasBorder: true },
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 285, top: 490 },
-    { size: 12, left: 334, top: 592 },
-    { size: 12, left: 63, top: 725 },
-    { size: 12, left: 185, top: 563 },
-    { size: 12, left: 69, top: 478 },
-  ],
-  lines: [
-    { width: 63.29, left: 192.36, top: 150.66, borderWidth: 0.7, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)' },
-    { width: 67.31, left: 191.01, top: 149, borderWidth: 1, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)', hasBlur: true },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)' },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 113.16, left: 291, top: 496, borderWidth: 0.8, transform: 'matrix(0.43, 0.9, -0.09, 1, 0, 0)', hasBlur: true },
-    { width: 113.16, left: 291, top: 496, borderWidth: 0.7, transform: 'matrix(0.43, 0.9, -0.09, 1, 0, 0)' },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-export const section7Background: SectionBackgroundData = {
-  gradient: 'linear-gradient(134.5deg, #3E2982 28.73%, #6C56B3 75.89%, #6367B0 101.4%)',
-  stars: [
-    { size: 12, left: 225, top: 145 },
-    { size: 12, left: 145, top: 117 },
-    { size: 12, left: 317, top: 146, hasBorder: true },
-    { size: 4, left: 65, top: 42 },
-    { size: 4, left: 137, top: 19 },
-    { size: 4, left: 114, top: 58 },
-    { size: 12, left: 200, top: 453 },
-    { size: 12, left: 285, top: 490 },
-    { size: 12, left: 334, top: 592 },
-    { size: 12, left: 63, top: 725 },
-    { size: 12, left: 185, top: 563 },
-    { size: 12, left: 69, top: 478 },
-  ],
-  lines: [
-    { width: 63.29, left: 192.36, top: 150.66, borderWidth: 0.7, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)' },
-    { width: 67.31, left: 191.01, top: 149, borderWidth: 1, transform: 'matrix(-0.62, 0.78, 0.78, 0.62, 0, 0)', hasBlur: true },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)' },
-    { width: 93.62, left: 231, top: 151, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.8, transform: 'rotate(23.28deg)', hasBlur: true },
-    { width: 93.62, left: 205, top: 459, borderWidth: 0.7, transform: 'rotate(23.28deg)' },
-    { width: 113.16, left: 291, top: 496, borderWidth: 0.8, transform: 'matrix(0.43, 0.9, -0.09, 1, 0, 0)', hasBlur: true },
-    { width: 113.16, left: 291, top: 496, borderWidth: 0.7, transform: 'matrix(0.43, 0.9, -0.09, 1, 0, 0)' },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.8, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)', hasBlur: true },
-    { width: 110.89, left: 191, top: 459, borderWidth: 0.7, transform: 'matrix(-0.13, 0.99, -0.98, -0.22, 0, 0)' },
-  ],
-}
-
-export const sectionBackgrounds: SectionBackgroundData[] = [
-  section1Background,
-  section2Background,
-  section3Background,
-  section4Background,
-  section5Background,
-  section6Background,
-  section7Background,
+export const sectionBackgroundVars: SectionBackgroundVars[] = [
+  // Section 1 (UI_1)
+  {
+    w: 486,
+    h: 867,
+    x: -44,
+    y: -8,
+    r: 0,
+    s: 1,
+  },
+  // Section 2 (UI_2)
+  {
+    w: 606,
+    h: 1080,
+    x: -110.83,
+    y: -116.7,
+    r: 0.51,
+    s: 1,
+  },
+  // Section 3 (UI_3)
+  {
+    w: 773.51,
+    h: 1378.72,
+    x: -188.97,
+    y: -322.76,
+    r: -0.85,
+    s: 1,
+  },
+  // Section 4 (UI_4)
+  {
+    w: 998.31,
+    h: 1779.41,
+    x: -334.14,
+    y: -630.4,
+    r: 2.1,
+    s: 1,
+  },
+  // Section 5 (UI_5)
+  {
+    w: 1194.93,
+    h: 2129.87,
+    x: -445.62,
+    y: -820.25,
+    r: -1.92,
+    s: 1,
+    blur: 0.5,
+  },
+  // Section 6 (UI_6)
+  {
+    w: 1194.93,
+    h: 2129.87,
+    x: -448,
+    y: -361,
+    r: -1.92,
+    s: 1,
+    blur: 0.5,
+  },
+  // Section 7 (UI_7)
+  {
+    w: 841.06,
+    h: 1499.13,
+    x: -157,
+    y: -76,
+    r: -1.92,
+    s: 1,
+    blur: 0.5,
+  },
 ]
-
